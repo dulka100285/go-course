@@ -8,7 +8,7 @@ import (
 )
 
 func Classify(age int, country string) string {
-	group := getGroup(age)
+	group := buildGroup(age)
 	switch country {
 	case "BY", "RU", "KZ":
 		return group + ":cis"
@@ -19,19 +19,18 @@ func Classify(age int, country string) string {
 	}
 }
 
-func getGroup(age int) string {
-	if age >= 18 {
-		if age < 65 {
-			return "adult"
-		}
-	} else {
+func buildGroup(age int) string {
+	if age < 18 {
 		return "minor"
+	}
+	if age < 65 {
+		return "adult"
 	}
 	return "senior"
 }
 
 func Repeat(s string, n int, sep string) string {
-	sb := strings.Builder{}
+	var sb strings.Builder
 	for i := 0; i < n; i++ {
 		if i > 0 {
 			sb.WriteString(sep)
@@ -45,23 +44,23 @@ func RepeatWithoutSep(s string, n int) string {
 	return Repeat(s, n, "")
 }
 
-func RepeatLengthTwo(s string) string {
+func RepeatTwice(s string) string {
 	return Repeat(s, 2, "")
 }
 
 func SumAll(items []string) (int64, error) {
 	var sum int64 = 0
 	for i, item := range items {
-		n, err := strconv.ParseInt(item, 10, 64)
+		n, err := strconv.ParseInt(strings.TrimSpace(item), 10, 64)
 		if err != nil {
-			return 0, fmt.Errorf("bad item: %d", i)
+			return 0, fmt.Errorf("bad item: %d", i+1)
 		}
 		sum = n + sum
 	}
 	return sum, nil
 }
 
-func Stats(xs []int64) (int64, int64, float64, error) {
+func Stats(xs []int64) (minimal, maximum int64, average float64, err error) {
 	if len(xs) == 0 {
 		return 0, 0, 0, errors.New("empty collection")
 	}
@@ -76,7 +75,7 @@ func Stats(xs []int64) (int64, int64, float64, error) {
 	return mn, mx, sum / float64(len(xs)), nil
 }
 
-type Level int64
+type Level int
 
 const (
 	_ Level = iota
@@ -87,17 +86,17 @@ const (
 )
 
 func ParseLevel(s string) (Level, error) {
-	if strings.EqualFold(s, "debug") {
-		return Level(1), nil
+	lower := strings.ToLower(s)
+	switch lower {
+	case "debug":
+		return Debug, nil
+	case "info":
+		return Info, nil
+	case "warn":
+		return Warn, nil
+	case "error":
+		return Error, nil
+	default:
+		return Level(0), fmt.Errorf("unsupported type: %s", s)
 	}
-	if strings.EqualFold(s, "info") {
-		return Level(2), nil
-	}
-	if strings.EqualFold(s, "warn") {
-		return Level(3), nil
-	}
-	if strings.EqualFold(s, "error") {
-		return Level(4), nil
-	}
-	return Level(0), fmt.Errorf("unsupported type: %s", s)
 }

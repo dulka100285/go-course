@@ -29,7 +29,7 @@ func main() {
 	fmt.Println(java2go.Repeat("a", 3, " "))
 	fmt.Println(java2go.Repeat("b", 4, ","))
 	fmt.Println(java2go.RepeatWithoutSep("c", 3))
-	fmt.Println(java2go.RepeatLengthTwo("d"))
+	fmt.Println(java2go.RepeatTwice("d"))
 
 	fmt.Println()
 	fmt.Println("SumAll:")
