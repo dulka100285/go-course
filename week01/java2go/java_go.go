@@ -49,13 +49,13 @@ func RepeatTwice(s string) string {
 }
 
 func SumAll(items []string) (int64, error) {
-	var sum int64 = 0
+	var sum int64
 	for i, item := range items {
 		n, err := strconv.ParseInt(strings.TrimSpace(item), 10, 64)
 		if err != nil {
 			return 0, fmt.Errorf("bad item: %d", i+1)
 		}
-		sum = n + sum
+		sum += n
 	}
 	return sum, nil
 }
@@ -64,21 +64,20 @@ func Stats(xs []int64) (minimal, maximum int64, average float64, err error) {
 	if len(xs) == 0 {
 		return 0, 0, 0, errors.New("empty collection")
 	}
-	var mn = xs[0]
-	var mx = xs[0]
-	var sum float64 = 0
+	minimal, maximum = xs[0], xs[0]
+	var sum float64
 	for _, x := range xs {
-		mn = min(mn, x)
-		mx = max(mx, x)
+		minimal = min(minimal, x)
+		maximum = max(maximum, x)
 		sum = sum + float64(x)
 	}
-	return mn, mx, sum / float64(len(xs)), nil
+	return maximum, maximum, sum / float64(len(xs)), nil
 }
 
 type Level int
 
 const (
-	_ Level = iota
+	Unsupported Level = iota
 	Debug
 	Info
 	Warn
@@ -86,8 +85,7 @@ const (
 )
 
 func ParseLevel(s string) (Level, error) {
-	lower := strings.ToLower(s)
-	switch lower {
+	switch strings.ToLower(s) {
 	case "debug":
 		return Debug, nil
 	case "info":
@@ -97,6 +95,6 @@ func ParseLevel(s string) (Level, error) {
 	case "error":
 		return Error, nil
 	default:
-		return Level(0), fmt.Errorf("unsupported type: %s", s)
+		return Unsupported, fmt.Errorf("unsupported level: %s", s)
 	}
 }

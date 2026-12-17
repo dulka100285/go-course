@@ -41,6 +41,7 @@ func main() {
 	fmt.Println("Stats:")
 	fmt.Println(java2go.Stats([]int64{1, 2, 3, 4, 5}))
 	fmt.Println(java2go.Stats([]int64{51, 24, 3, 14, 5}))
+	fmt.Println(java2go.Stats([]int64{}))
 
 	fmt.Println()
 	fmt.Println("ParseLevel:")
