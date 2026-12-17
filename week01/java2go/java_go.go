@@ -54,7 +54,7 @@ func SumAll(items []string) (int64, error) {
 	for i, item := range items {
 		n, err := strconv.ParseInt(item, 10, 64)
 		if err != nil {
-			panic(fmt.Errorf("bad item: %d", i))
+			return 0, fmt.Errorf("bad item: %d", i)
 		}
 		sum = n + sum
 	}
@@ -63,7 +63,7 @@ func SumAll(items []string) (int64, error) {
 
 func Stats(xs []int64) (int64, int64, float64, error) {
 	if len(xs) == 0 {
-		panic(errors.New("empty collection"))
+		return 0, 0, 0, errors.New("empty collection")
 	}
 	var mn = xs[0]
 	var mx = xs[0]
@@ -79,7 +79,8 @@ func Stats(xs []int64) (int64, int64, float64, error) {
 type Level int64
 
 const (
-	Debug Level = iota
+	_ Level = iota
+	Debug
 	Info
 	Warn
 	Error
@@ -87,16 +88,16 @@ const (
 
 func ParseLevel(s string) (Level, error) {
 	if strings.EqualFold(s, "debug") {
-		return Level(0), nil
-	}
-	if strings.EqualFold(s, "info") {
 		return Level(1), nil
 	}
-	if strings.EqualFold(s, "warn") {
+	if strings.EqualFold(s, "info") {
 		return Level(2), nil
 	}
-	if strings.EqualFold(s, "error") {
+	if strings.EqualFold(s, "warn") {
 		return Level(3), nil
 	}
-	panic(fmt.Errorf("unsupported type: %s", s))
+	if strings.EqualFold(s, "error") {
+		return Level(4), nil
+	}
+	return Level(0), fmt.Errorf("unsupported type: %s", s)
 }
