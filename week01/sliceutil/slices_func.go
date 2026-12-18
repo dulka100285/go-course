@@ -1,11 +1,12 @@
 package sliceutil
 
 func Reverse(s []int) {
-	var reversed []int
 	for i := len(s) - 1; i >= 0; i-- {
-		reversed = append(reversed, s[i])
+		lastElement := s[i]
+		firstElement := s[len(s)-1-i]
+		s[len(s)-1-i] = lastElement
+		s[i] = firstElement
 	}
-	s = reversed
 }
 
 func RemoveAt(s []int, i int) []int {
