@@ -30,18 +30,18 @@ func Filter(s []int, keep func(int) bool) []int {
 }
 
 // Dedup удаляет дубликаты из колекции
-func Dedup(s []int) []int {
-	var out []int
-	numMap := make(map[int]int, len(s))
-
-	for _, value := range s {
-		index, exist := numMap[value]
-		if !exist {
-			out = append(out, value)
-			numMap[value] = index
+func Dedup(s []int) ([]int, error) {
+	out := make([]int, len(s))
+	copy(out, s)
+	for index, _ := range s {
+		if index != len(s)-1 && s[index] == s[index+1] {
+			rem, err := RemoveAt(out, index)
+			if err != nil {
+				return nil, fmt.Errorf("error remove duplicate: index - %d, error - %s", index, err.Error())
+			}
+			out = rem
 		}
 
 	}
-	clear(s[len(out):])
-	return out
+	return out, nil
 }

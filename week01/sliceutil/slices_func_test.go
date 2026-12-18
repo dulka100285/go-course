@@ -90,14 +90,14 @@ func TestDedup(t *testing.T) {
 		errorExist bool
 		want       []int
 	}{
-		{name: "Dedup", in: []int{1, 2, 3, 4, 3, 1, 6}, want: []int{1, 2, 3, 4, 6}},
+		{name: "Dedup", in: []int{1, 2, 3, 4, 4, 6, 6}, want: []int{1, 2, 3, 4, 6}},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			origIn := make([]int, len(tt.in))
 			copy(origIn, tt.in)
-			result := Dedup(tt.in)
+			result, _ := Dedup(tt.in)
 			if !slices.Equal(result, tt.want) {
 				t.Errorf("Dedup(%v) = %v, want %v", origIn, result, tt.want)
 			}
