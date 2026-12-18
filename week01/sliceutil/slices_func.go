@@ -30,14 +30,12 @@ func Filter(s []int, keep func(int) bool) []int {
 }
 
 // Dedup удаляет дубликаты из колекции
-func Dedup(s []int) ([]int, error) {
+func Dedup(s []int) []int {
 	out := s[:0]
 	for index := range s {
-		if index+1 < len(s)-1 && s[index+1] != s[index] {
-			out = append(out, s[index])
-		} else if index == len(s)-1 {
+		if index == 0 || (index <= len(s)-1 && s[index] != s[index-1]) {
 			out = append(out, s[index])
 		}
 	}
-	return out, nil
+	return out
 }

@@ -97,7 +97,7 @@ func TestDedup(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			origIn := make([]int, len(tt.in))
 			copy(origIn, tt.in)
-			result, _ := Dedup(tt.in)
+			result := Dedup(tt.in)
 			if !slices.Equal(result, tt.want) {
 				t.Errorf("Dedup(%v) = %v, want %v", origIn, result, tt.want)
 			}
