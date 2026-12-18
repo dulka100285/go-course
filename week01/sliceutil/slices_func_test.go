@@ -34,13 +34,14 @@ func TestFilter(t *testing.T) {
 		keep func(int) bool
 		want []int
 	}{
-		{name: "Filter odd", in: []int{1, 2, 3, 4}, keep: func(v int) bool { return v%2 == 0 }, want: []int{2, 4}},
+		{name: "Filter even", in: []int{1, 2, 3, 4}, keep: func(v int) bool { return v%2 == 0 }, want: []int{2, 4}},
+		{name: "Filter odd", in: []int{1, 2, 3, 4, 5, 53, 64, 82}, keep: func(v int) bool { return v%2 != 0 }, want: []int{1, 3, 5, 53}},
+		{name: "Filter empty", in: []int{}, keep: func(v int) bool { return v%2 != 0 }, want: []int{}},
+		{name: "Filter nil", in: nil, keep: func(v int) bool { return v%2 != 0 }, want: []int{}},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			origIn := make([]int, len(tt.in))
-			copy(origIn, tt.in)
 			filteredCollection := Filter(tt.in, tt.keep)
 			if !slices.Equal(filteredCollection, tt.want) {
 				t.Errorf("Filter(%v) = %v, want %v", tt.in, filteredCollection, tt.want)
