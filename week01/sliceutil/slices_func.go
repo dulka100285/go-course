@@ -28,3 +28,20 @@ func Filter(s []int, keep func(int) bool) []int {
 	clear(s[len(out):])
 	return out
 }
+
+// Dedup удаляет дубликаты из колекции
+func Dedup(s []int) []int {
+	var out []int
+	numMap := make(map[int]int, len(s))
+
+	for _, value := range s {
+		index, exist := numMap[value]
+		if !exist {
+			out = append(out, value)
+			numMap[value] = index
+		}
+
+	}
+	clear(s[len(out):])
+	return out
+}
