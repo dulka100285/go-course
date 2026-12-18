@@ -1,13 +1,15 @@
 package algo
 
 func TwoSum(nums []int, target int) []int {
+	numMap := make(map[int]int, len(nums))
 	for i := 0; i < len(nums); i++ {
-		for j := 0; j < len(nums); j++ {
-			if i != j {
-				if nums[i]+nums[j] == target {
-					return []int{i, j}
-				}
-			}
+		numMap[nums[i]] = target - nums[i]
+	}
+
+	for k, v := range numMap {
+		_, ok := numMap[v]
+		if ok {
+			return []int{k, v}
 		}
 	}
 	return nil

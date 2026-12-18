@@ -53,7 +53,7 @@ func SumAll(items []string) (int64, error) {
 	for i, item := range items {
 		n, err := strconv.ParseInt(strings.TrimSpace(item), 10, 64)
 		if err != nil {
-			return 0, fmt.Errorf("bad item: %d", i+1)
+			return 0, fmt.Errorf("bad item: %s, index: %d, error: %s", item, i+1, err.Error())
 		}
 		sum += n
 	}
@@ -71,7 +71,7 @@ func Stats(xs []int64) (minimal, maximum int64, average float64, err error) {
 		maximum = max(maximum, x)
 		sum = sum + float64(x)
 	}
-	return maximum, maximum, sum / float64(len(xs)), nil
+	return minimal, maximum, sum / float64(len(xs)), nil
 }
 
 type Level int
