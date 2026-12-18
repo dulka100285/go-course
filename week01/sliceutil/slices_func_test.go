@@ -19,7 +19,7 @@ func TestReverse(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			Reverse(tt.in)
 			if !slices.Equal(tt.in, tt.want) {
-				t.Errorf("ContainsDuplicate(%v) = %v, want %v", tt.in, tt.in, tt.want)
+				t.Errorf("Reverse(%v) = %v, want %v", tt.in, tt.in, tt.want)
 			}
 		})
 	}
