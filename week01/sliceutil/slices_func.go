@@ -38,5 +38,6 @@ func Dedup(s []int) []int {
 			out = append(out, s[index])
 		}
 	}
+	clear(s[len(out):])
 	return out
 }
