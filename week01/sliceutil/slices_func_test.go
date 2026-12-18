@@ -84,18 +84,20 @@ func TestRemoveAt(t *testing.T) {
 
 func TestDedup(t *testing.T) {
 	tests := []struct {
-		name  string
-		in    []int
-		index int
-		want  []int
+		name string
+		in   []int
+		want []int
 	}{
 		{name: "Dedup positive", in: []int{1, 2, 3, 4, 4, 6, 6}, want: []int{1, 2, 3, 4, 6}},
 		{name: "Dedup without duplicates", in: []int{1, 2, 3}, want: []int{1, 2, 3}},
 		{name: "Dedup small collection", in: []int{1, 2}, want: []int{1, 2}},
 		{name: "Dedup small duplicates", in: []int{1, 1, 2}, want: []int{1, 2}},
 		{name: "Dedup three duplicates", in: []int{1, 2, 2, 2, 3}, want: []int{1, 2, 3}},
+		{name: "Dedup double duplicates", in: []int{1, 1, 2, 2, 2, 3}, want: []int{1, 2, 3}},
 		{name: "Dedup minus", in: []int{-3, -3, 0, 0, 7}, want: []int{-3, 0, 7}},
 		{name: "Dedup only duplicates", in: []int{5, 5, 5}, want: []int{5}},
+		{name: "Dedup one element", in: []int{5}, want: []int{5}},
+		{name: "Dedup empty", in: []int{}, want: []int{}},
 		{name: "Dedup nil", in: nil, want: []int{}},
 	}
 
