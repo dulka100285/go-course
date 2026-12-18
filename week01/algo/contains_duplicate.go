@@ -1,12 +1,13 @@
 package algo
 
 func ContainsDuplicate(nums []int) bool {
-	for i := 0; i < len(nums); i++ {
-		for j := i + 1; j < len(nums); j++ {
-			if nums[i] == nums[j] {
-				return true
-			}
+	numMap := make(map[int]int, len(nums))
+	for i, value := range nums {
+		_, exist := numMap[value]
+		if exist {
+			return true
 		}
+		numMap[value] = i
 	}
 	return false
 }

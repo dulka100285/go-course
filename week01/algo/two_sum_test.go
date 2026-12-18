@@ -1,14 +1,12 @@
-package test
+package algo
 
 import (
 	"slices"
 	"testing"
-
-	"github.com/dulka100285/go-course/week01/algo"
 )
 
 func TestTwoSumSuccess(t *testing.T) {
-	got := algo.TwoSum([]int{2, 7, 11, 15}, 9)
+	got := TwoSum([]int{2, 7, 11, 15}, 9)
 	want := []int{0, 1}
 
 	if !slices.Equal(got, want) {
@@ -17,7 +15,7 @@ func TestTwoSumSuccess(t *testing.T) {
 }
 
 func TestTwoSumSuccessSecond(t *testing.T) {
-	got := algo.TwoSum([]int{3, 2, 4}, 6)
+	got := TwoSum([]int{3, 2, 4}, 6)
 	want := []int{1, 2}
 
 	if !slices.Equal(got, want) {
@@ -26,7 +24,7 @@ func TestTwoSumSuccessSecond(t *testing.T) {
 }
 
 func TestTwoSumSuccessThird(t *testing.T) {
-	got := algo.TwoSum([]int{3, 3}, 6)
+	got := TwoSum([]int{3, 3}, 6)
 	want := []int{0, 1}
 
 	if !slices.Equal(got, want) {
@@ -35,7 +33,7 @@ func TestTwoSumSuccessThird(t *testing.T) {
 }
 
 func TestTwoSumUnsuccess(t *testing.T) {
-	got := algo.TwoSum([]int{1, 5, 3}, 10)
+	got := TwoSum([]int{1, 5, 3}, 10)
 	var want []int
 
 	if !slices.Equal(got, want) {
@@ -44,7 +42,7 @@ func TestTwoSumUnsuccess(t *testing.T) {
 }
 
 func TestTwoSumUnsuccessSecond(t *testing.T) {
-	got := algo.TwoSum([]int{3}, 6)
+	got := TwoSum([]int{3}, 6)
 	var want []int
 
 	if !slices.Equal(got, want) {
