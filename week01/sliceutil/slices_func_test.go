@@ -13,6 +13,8 @@ func TestReverse(t *testing.T) {
 	}{
 		{name: "Reverse first", in: []int{1, 2, 3, 4}, want: []int{4, 3, 2, 1}},
 		{name: "Reverse second", in: []int{4, 3, 2, 1}, want: []int{1, 2, 3, 4}},
+		{name: "Reverse empty", in: []int{}, want: []int{}},
+		{name: "Reverse nil", in: nil, want: []int{}},
 	}
 
 	for _, tt := range tests {
