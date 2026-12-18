@@ -31,17 +31,13 @@ func Filter(s []int, keep func(int) bool) []int {
 
 // Dedup удаляет дубликаты из колекции
 func Dedup(s []int) ([]int, error) {
-	out := make([]int, len(s))
-	copy(out, s)
-	for index, _ := range s {
-		if index != len(s)-1 && s[index] == s[index+1] {
-			rem, err := RemoveAt(out, index)
-			if err != nil {
-				return nil, fmt.Errorf("error remove duplicate: index - %d, error - %s", index, err.Error())
-			}
-			out = rem
+	out := s[:0]
+	for index := range s {
+		if index+1 < len(s)-1 && s[index+1] != s[index] {
+			out = append(out, s[index])
+		} else if index == len(s)-1 {
+			out = append(out, s[index])
 		}
-
 	}
 	return out, nil
 }
