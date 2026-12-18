@@ -12,10 +12,11 @@ func RemoveAt(s []int, i int) []int {
 }
 
 func Filter(s []int, keep func(int) bool) []int {
-	for i, value := range s {
+	out := s[:0]
+	for _, value := range s {
 		if keep(value) {
-			s[i] = value
+			out = append(out, value)
 		}
 	}
-	return s
+	return out
 }

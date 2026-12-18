@@ -26,3 +26,25 @@ func TestReverse(t *testing.T) {
 		})
 	}
 }
+
+func TestFilter(t *testing.T) {
+	tests := []struct {
+		name string
+		in   []int
+		keep func(int) bool
+		want []int
+	}{
+		{name: "Filter odd", in: []int{1, 2, 3, 4}, keep: func(v int) bool { return v%2 == 0 }, want: []int{2, 4}},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			origIn := make([]int, len(tt.in))
+			copy(origIn, tt.in)
+			filteredCollection := Filter(tt.in, tt.keep)
+			if !slices.Equal(filteredCollection, tt.want) {
+				t.Errorf("Filter(%v) = %v, want %v", tt.in, filteredCollection, tt.want)
+			}
+		})
+	}
+}
