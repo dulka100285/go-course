@@ -9,10 +9,10 @@ func Reverse(s []int) {
 	}
 }
 
-// RemoveAt удаляет i-ый элемент из коллекции
+// RemoveAt удаляет index-ый элемент из коллекции
 func RemoveAt(s []int, i int) ([]int, error) {
 	if i < 0 || i >= len(s) {
-		return s, fmt.Errorf("bad request parameter i: %d", i)
+		return s, fmt.Errorf("bad request parameter index: %d", i)
 	}
 	return append(s[:i], s[i+1:]...), nil
 }

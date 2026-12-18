@@ -55,3 +55,29 @@ func TestFilter(t *testing.T) {
 		})
 	}
 }
+
+func TestRemoveAt(t *testing.T) {
+	tests := []struct {
+		name       string
+		in         []int
+		index      int
+		errorExist bool
+		want       []int
+	}{
+		{name: "RemoveAt index=2", in: []int{1, 2, 3, 4}, index: 2, errorExist: false, want: []int{1, 2, 4}},
+		{name: "RemoveAt index=3", in: []int{1, 2, 3, 4}, index: 3, errorExist: false, want: []int{1, 2, 3}},
+		{name: "RemoveAt index=-1", in: []int{1, 2, 3, 4}, index: -1, errorExist: true, want: []int{1, 2, 3, 4}},
+		{name: "RemoveAt index=6", in: []int{1, 2, 3, 4}, index: 6, errorExist: true, want: []int{1, 2, 3, 4}},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			origIn := make([]int, len(tt.in))
+			copy(origIn, tt.in)
+			result, err := RemoveAt(tt.in, tt.index)
+			if !slices.Equal(result, tt.want) && (!tt.errorExist || tt.errorExist && err != nil) {
+				t.Errorf("RemoveAt(%v, %v) = %v, want %v", origIn, tt.index, tt.in, tt.want)
+			}
+		})
+	}
+}
