@@ -2,10 +2,8 @@ package sliceutil
 
 func Reverse(s []int) {
 	for i := len(s) - 1; i > (len(s)-1)/2; i-- {
-		lastElement := s[i]
-		firstElement := s[len(s)-1-i]
-		s[len(s)-1-i] = lastElement
-		s[i] = firstElement
+		firstElement, lastElement := s[len(s)-1-i], s[i]
+		s[len(s)-1-i], s[i] = lastElement, firstElement
 	}
 }
 

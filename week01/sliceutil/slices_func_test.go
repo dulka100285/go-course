@@ -17,9 +17,11 @@ func TestReverse(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			origIn := make([]int, len(tt.in))
+			copy(origIn, tt.in)
 			Reverse(tt.in)
 			if !slices.Equal(tt.in, tt.want) {
-				t.Errorf("Reverse(%v) = %v, want %v", tt.in, tt.in, tt.want)
+				t.Errorf("Reverse(%v) = %v, want %v", origIn, tt.in, tt.want)
 			}
 		})
 	}
