@@ -29,11 +29,12 @@ func Filter(s []int, keep func(int) bool) []int {
 	return out
 }
 
-// Dedup удаляет дубликаты из колекции
+// Dedup удаляет дубликаты из отсортированной коллекции.
+// Неотсортированная коллекция на входе вернет без ошибки неверный результат
 func Dedup(s []int) []int {
 	out := s[:0]
 	for index := range s {
-		if index == 0 || (index <= len(s)-1 && s[index] != s[index-1]) {
+		if index == 0 || s[index] != s[index-1] {
 			out = append(out, s[index])
 		}
 	}
