@@ -43,3 +43,26 @@ func Dedup(s []int) []int {
 	clear(s[len(out):])
 	return out
 }
+
+// Rotate делает сдвиг коллекции вправо, если k>0, и влево - если k<0.
+func Rotate(s []int, k int) {
+	origS := make([]int, len(s))
+	copy(origS, s)
+
+	remainder := k % len(s)
+	if remainder > 0 {
+		for i := len(s) - 1; i-remainder >= 0; i-- {
+			s[i] = s[i-remainder]
+		}
+		for i := 0; i < remainder; i++ {
+			s[i] = origS[len(s)-remainder+i]
+		}
+	} else if remainder < 0 {
+		for i := 0; i-remainder <= len(s)-1; i++ {
+			s[i] = s[i-remainder]
+		}
+		for i := len(s) + remainder; i <= len(s)-1; i++ {
+			s[i] = origS[i-len(s)-remainder]
+		}
+	}
+}
