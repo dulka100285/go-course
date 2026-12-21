@@ -120,16 +120,16 @@ func TestRotate(t *testing.T) {
 		k    int
 		want []int
 	}{
-		{name: "Rotate k=0", in: []int{1, 2, 3, 4, 5}, k: 0, want: []int{1, 2, 3, 4, 5}},
-		{name: "Rotate k=1", in: []int{1, 2, 3, 4, 5}, k: 1, want: []int{5, 1, 2, 3, 4}},
-		{name: "Rotate k=2", in: []int{1, 2, 3, 4, 5}, k: 2, want: []int{4, 5, 1, 2, 3}},
-		{name: "Rotate k=5", in: []int{1, 2, 3, 4, 5}, k: 5, want: []int{1, 2, 3, 4, 5}},
-		{name: "Rotate k=7", in: []int{1, 2, 3, 4, 5}, k: 7, want: []int{4, 5, 1, 2, 3}},
-		{name: "Rotate k=-1", in: []int{1, 2, 3, 4, 5}, k: -1, want: []int{2, 3, 4, 5, 1}},
-		{name: "Rotate k=-2", in: []int{1, 2, 3, 4, 5}, k: -2, want: []int{3, 4, 5, 1, 2}},
-		{name: "Rotate k=-3", in: []int{1, 2, 3, 4, 5}, k: -3, want: []int{4, 5, 1, 2, 3}},
-		{name: "Rotate k=-5", in: []int{1, 2, 3, 4, 5}, k: -5, want: []int{1, 2, 3, 4, 5}},
-		{name: "Rotate k=-7", in: []int{1, 2, 3, 4, 5}, k: -7, want: []int{3, 4, 5, 1, 2}},
+		{name: "Rotate n=0", in: []int{1, 2, 3, 4, 5}, k: 0, want: []int{1, 2, 3, 4, 5}},
+		{name: "Rotate n=1", in: []int{1, 2, 3, 4, 5}, k: 1, want: []int{5, 1, 2, 3, 4}},
+		{name: "Rotate n=2", in: []int{1, 2, 3, 4, 5}, k: 2, want: []int{4, 5, 1, 2, 3}},
+		{name: "Rotate n=5", in: []int{1, 2, 3, 4, 5}, k: 5, want: []int{1, 2, 3, 4, 5}},
+		{name: "Rotate n=7", in: []int{1, 2, 3, 4, 5}, k: 7, want: []int{4, 5, 1, 2, 3}},
+		{name: "Rotate n=-1", in: []int{1, 2, 3, 4, 5}, k: -1, want: []int{2, 3, 4, 5, 1}},
+		{name: "Rotate n=-2", in: []int{1, 2, 3, 4, 5}, k: -2, want: []int{3, 4, 5, 1, 2}},
+		{name: "Rotate n=-3", in: []int{1, 2, 3, 4, 5}, k: -3, want: []int{4, 5, 1, 2, 3}},
+		{name: "Rotate n=-5", in: []int{1, 2, 3, 4, 5}, k: -5, want: []int{1, 2, 3, 4, 5}},
+		{name: "Rotate n=-7", in: []int{1, 2, 3, 4, 5}, k: -7, want: []int{3, 4, 5, 1, 2}},
 		{name: "Rotate single element positive", in: []int{1}, k: 18, want: []int{1}},
 		{name: "Rotate single element negative", in: []int{1}, k: -17, want: []int{1}},
 		{name: "Rotate empty", in: []int{}, k: 2, want: []int{}},
@@ -143,6 +143,36 @@ func TestRotate(t *testing.T) {
 			Rotate(tt.in, tt.k)
 			if !slices.Equal(tt.in, tt.want) {
 				t.Errorf("Rotate(%v) = %v, want %v", origIn, tt.in, tt.want)
+			}
+		})
+	}
+}
+
+func TestChunk(t *testing.T) {
+	tests := []struct {
+		name string
+		in   []int
+		n    int
+		want [][]int
+	}{
+		{name: "Rotate n=1", in: []int{1, 2, 3, 4, 5, 6, 7}, n: 1, want: [][]int{{1}, {2}, {3}, {4}, {5}, {6}, {7}}},
+		{name: "Rotate n=2", in: []int{1, 2, 3, 4, 5, 6, 7}, n: 2, want: [][]int{{1, 2}, {3, 4}, {5, 6}, {7}}},
+		{name: "Rotate n=3", in: []int{1, 2, 3, 4, 5, 6, 7}, n: 3, want: [][]int{{1, 2, 3}, {4, 5, 6}, {7}}},
+		{name: "Rotate n=7", in: []int{1, 2, 3, 4, 5, 6, 7}, n: 7, want: [][]int{{1, 2, 3, 4, 5, 6, 7}}},
+		{name: "Rotate n=10", in: []int{1, 2, 3, 4, 5, 6, 7}, n: 10, want: [][]int{{1, 2, 3, 4, 5, 6, 7}}},
+		{name: "Rotate single element", in: []int{1}, n: 18, want: [][]int{{1}}},
+		{name: "Rotate empty", in: []int{}, n: 2, want: [][]int{}},
+		{name: "Rotate nil", in: nil, n: 2, want: nil},
+		{name: "Rotate negative n", in: []int{1, 2, 3, 4, 5, 6, 7}, n: -1, want: nil},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			origIn := make([]int, len(tt.in))
+			copy(origIn, tt.in)
+			chunked := Chunk(tt.in, tt.n)
+			if !slices.EqualFunc(chunked, tt.want, slices.Equal) {
+				t.Errorf("Chunk(%v) = %v, want %v", origIn, chunked, tt.want)
 			}
 		})
 	}
