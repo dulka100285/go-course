@@ -1,6 +1,9 @@
 package sliceutil
 
-import "fmt"
+import (
+	"fmt"
+	"slices"
+)
 
 // Reverse переворачивает исходную коллекцию
 func Reverse(s []int) {
@@ -66,9 +69,9 @@ func Rotate(s []int, k int) {
 	}
 }
 
-// Chunk разбивает входящую коллекцию на коллекцию коллекций. Вложенные коллекции имеют длину не меньше чем n.
+// Chunk разбивает входящую коллекцию на коллекцию коллекций. Вложенные коллекции имеют длину не больше чем n.
 //
-// Отрицательные n не обрабатываются и возвращает nil
+// Отрицательные n и n=0 не обрабатываются и возвращает nil
 func Chunk(s []int, n int) [][]int {
 	if n <= 0 {
 		return nil
@@ -79,7 +82,7 @@ func Chunk(s []int, n int) [][]int {
 		if i+n > len(s) {
 			lastIndex = len(s)
 		}
-		out = append(out, s[i:lastIndex])
+		out = append(out, slices.Clone(s[i:lastIndex]))
 	}
 	return out
 }

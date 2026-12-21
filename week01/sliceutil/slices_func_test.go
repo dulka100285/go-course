@@ -120,16 +120,16 @@ func TestRotate(t *testing.T) {
 		k    int
 		want []int
 	}{
-		{name: "Rotate n=0", in: []int{1, 2, 3, 4, 5}, k: 0, want: []int{1, 2, 3, 4, 5}},
-		{name: "Rotate n=1", in: []int{1, 2, 3, 4, 5}, k: 1, want: []int{5, 1, 2, 3, 4}},
-		{name: "Rotate n=2", in: []int{1, 2, 3, 4, 5}, k: 2, want: []int{4, 5, 1, 2, 3}},
-		{name: "Rotate n=5", in: []int{1, 2, 3, 4, 5}, k: 5, want: []int{1, 2, 3, 4, 5}},
-		{name: "Rotate n=7", in: []int{1, 2, 3, 4, 5}, k: 7, want: []int{4, 5, 1, 2, 3}},
-		{name: "Rotate n=-1", in: []int{1, 2, 3, 4, 5}, k: -1, want: []int{2, 3, 4, 5, 1}},
-		{name: "Rotate n=-2", in: []int{1, 2, 3, 4, 5}, k: -2, want: []int{3, 4, 5, 1, 2}},
-		{name: "Rotate n=-3", in: []int{1, 2, 3, 4, 5}, k: -3, want: []int{4, 5, 1, 2, 3}},
-		{name: "Rotate n=-5", in: []int{1, 2, 3, 4, 5}, k: -5, want: []int{1, 2, 3, 4, 5}},
-		{name: "Rotate n=-7", in: []int{1, 2, 3, 4, 5}, k: -7, want: []int{3, 4, 5, 1, 2}},
+		{name: "Rotate k=0", in: []int{1, 2, 3, 4, 5}, k: 0, want: []int{1, 2, 3, 4, 5}},
+		{name: "Rotate k=1", in: []int{1, 2, 3, 4, 5}, k: 1, want: []int{5, 1, 2, 3, 4}},
+		{name: "Rotate k=2", in: []int{1, 2, 3, 4, 5}, k: 2, want: []int{4, 5, 1, 2, 3}},
+		{name: "Rotate k=5", in: []int{1, 2, 3, 4, 5}, k: 5, want: []int{1, 2, 3, 4, 5}},
+		{name: "Rotate k=7", in: []int{1, 2, 3, 4, 5}, k: 7, want: []int{4, 5, 1, 2, 3}},
+		{name: "Rotate k=-1", in: []int{1, 2, 3, 4, 5}, k: -1, want: []int{2, 3, 4, 5, 1}},
+		{name: "Rotate k=-2", in: []int{1, 2, 3, 4, 5}, k: -2, want: []int{3, 4, 5, 1, 2}},
+		{name: "Rotate k=-3", in: []int{1, 2, 3, 4, 5}, k: -3, want: []int{4, 5, 1, 2, 3}},
+		{name: "Rotate k=-5", in: []int{1, 2, 3, 4, 5}, k: -5, want: []int{1, 2, 3, 4, 5}},
+		{name: "Rotate k=-7", in: []int{1, 2, 3, 4, 5}, k: -7, want: []int{3, 4, 5, 1, 2}},
 		{name: "Rotate single element positive", in: []int{1}, k: 18, want: []int{1}},
 		{name: "Rotate single element negative", in: []int{1}, k: -17, want: []int{1}},
 		{name: "Rotate empty", in: []int{}, k: 2, want: []int{}},
@@ -175,5 +175,14 @@ func TestChunk(t *testing.T) {
 				t.Errorf("Chunk(%v) = %v, want %v", origIn, chunked, tt.want)
 			}
 		})
+	}
+}
+
+func TestChunkAppend(t *testing.T) {
+	s := []int{1, 2, 3, 4, 5, 6}
+	chunks := Chunk(s, 2)
+	chunks[0] = append(chunks[0], 100)
+	if !slices.Equal(s, []int{1, 2, 3, 4, 5, 6}) {
+		t.Errorf("Append after chunk destroyed initial collection: %v", s)
 	}
 }
