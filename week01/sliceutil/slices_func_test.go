@@ -128,6 +128,11 @@ func TestRotate(t *testing.T) {
 		{name: "Rotate k=-1", in: []int{1, 2, 3, 4, 5}, k: -1, want: []int{2, 3, 4, 5, 1}},
 		{name: "Rotate k=-2", in: []int{1, 2, 3, 4, 5}, k: -2, want: []int{3, 4, 5, 1, 2}},
 		{name: "Rotate k=-3", in: []int{1, 2, 3, 4, 5}, k: -3, want: []int{4, 5, 1, 2, 3}},
+		{name: "Rotate k=-5", in: []int{1, 2, 3, 4, 5}, k: -5, want: []int{1, 2, 3, 4, 5}},
+		{name: "Rotate k=-7", in: []int{1, 2, 3, 4, 5}, k: -7, want: []int{3, 4, 5, 1, 2}},
+		{name: "Rotate k=-7", in: []int{1, 2, 3, 4, 5}, k: -7, want: []int{3, 4, 5, 1, 2}},
+		{name: "Rotate empty", in: []int{}, k: 2, want: []int{}},
+		{name: "Rotate nil", in: nil, k: 2, want: nil},
 	}
 
 	for _, tt := range tests {
@@ -136,7 +141,7 @@ func TestRotate(t *testing.T) {
 			copy(origIn, tt.in)
 			Rotate(tt.in, tt.k)
 			if !slices.Equal(tt.in, tt.want) {
-				t.Errorf("Dedup(%v) = %v, want %v", origIn, tt.in, tt.want)
+				t.Errorf("Rotate(%v) = %v, want %v", origIn, tt.in, tt.want)
 			}
 		})
 	}
