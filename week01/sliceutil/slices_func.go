@@ -45,20 +45,22 @@ func Dedup(s []int) []int {
 }
 
 // Rotate делает сдвиг коллекции вправо, если k>0, и влево - если k<0.
+//
+// Сдвиг циклический, выполняется на месте.
+// Если k больше длины слайса, то слайс сдвинется на разницу между длиной и k.
 func Rotate(s []int, k int) {
-	if len(s) == 0 || s == nil {
+	if len(s) == 0 {
 		return
 	}
 
 	remainder := k % len(s)
 	if remainder != 0 {
 		Reverse(s)
-		if remainder > 0 {
-			Reverse(s[:remainder])
-			Reverse(s[remainder:])
-		} else {
-			Reverse(s[:len(s)+remainder])
-			Reverse(s[len(s)+remainder:])
+		reverseIndex := remainder
+		if remainder < 0 {
+			reverseIndex = len(s) + remainder
 		}
+		Reverse(s[:reverseIndex])
+		Reverse(s[reverseIndex:])
 	}
 }

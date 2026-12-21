@@ -130,7 +130,8 @@ func TestRotate(t *testing.T) {
 		{name: "Rotate k=-3", in: []int{1, 2, 3, 4, 5}, k: -3, want: []int{4, 5, 1, 2, 3}},
 		{name: "Rotate k=-5", in: []int{1, 2, 3, 4, 5}, k: -5, want: []int{1, 2, 3, 4, 5}},
 		{name: "Rotate k=-7", in: []int{1, 2, 3, 4, 5}, k: -7, want: []int{3, 4, 5, 1, 2}},
-		{name: "Rotate k=-7", in: []int{1, 2, 3, 4, 5}, k: -7, want: []int{3, 4, 5, 1, 2}},
+		{name: "Rotate single element positive", in: []int{1}, k: 18, want: []int{1}},
+		{name: "Rotate single element negative", in: []int{1}, k: -17, want: []int{1}},
 		{name: "Rotate empty", in: []int{}, k: 2, want: []int{}},
 		{name: "Rotate nil", in: nil, k: 2, want: nil},
 	}
