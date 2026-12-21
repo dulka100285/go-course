@@ -2,7 +2,6 @@ package sliceutil
 
 import (
 	"fmt"
-	"slices"
 )
 
 // Reverse переворачивает исходную коллекцию
@@ -82,7 +81,7 @@ func Chunk(s []int, n int) [][]int {
 		if i+n > len(s) {
 			lastIndex = len(s)
 		}
-		out = append(out, slices.Clone(s[i:lastIndex]))
+		out = append(out, s[i:lastIndex:lastIndex])
 	}
 	return out
 }
