@@ -1,17 +1,11 @@
 package algo
 
-import "github.com/dulka100285/go-course/week01/sliceutil"
-
 func MoveZeroes(nums []int) {
-	var zeroIndexes []int
-	for i, num := range nums {
-		if num == 0 {
-			zeroIndexes = append(zeroIndexes, i)
+	out := nums[:0]
+	for _, value := range nums {
+		if value != 0 {
+			out = append(out, value)
 		}
 	}
-	sliceutil.Reverse(zeroIndexes)
-	for _, zeroIndex := range zeroIndexes {
-		sliceutil.RemoveAt(nums, zeroIndex)
-		nums[len(nums)-1] = 0
-	}
+	clear(nums[len(out):])
 }

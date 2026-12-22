@@ -15,6 +15,8 @@ func TestMoveZeroes(t *testing.T) {
 		{name: "MoveZeroes leading zeroes", in: []int{0, 0, 4, 3, 2, 1}, want: []int{4, 3, 2, 1, 0, 0}},
 		{name: "MoveZeroes ending zeroes", in: []int{4, 3, 2, 1, 0, 0}, want: []int{4, 3, 2, 1, 0, 0}},
 		{name: "MoveZeroes without zero", in: []int{4, 3, 2, 1, 7, 8, 105}, want: []int{4, 3, 2, 1, 7, 8, 105}},
+		{name: "MoveZeroes many zero", in: []int{0, 0, 0}, want: []int{0, 0, 0}},
+		{name: "MoveZeroes negative", in: []int{-10, -20, -30}, want: []int{-10, -20, -30}},
 		{name: "MoveZeroes single element", in: []int{0}, want: []int{0}},
 		{name: "MoveZeroes empty", in: []int{}, want: []int{}},
 		{name: "MoveZeroes nil", in: nil, want: []int{}},
